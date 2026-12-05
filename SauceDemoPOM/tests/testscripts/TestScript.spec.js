@@ -20,19 +20,4 @@ test('login with valid crenditails',async({page})=>{
     }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 })

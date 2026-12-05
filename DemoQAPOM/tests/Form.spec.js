@@ -1,0 +1,31 @@
+import { test, expect } from '@playwright/test';
+
+test('test', async ({ page }) => {
+  await page.goto('https://demoqa.com/');
+  await page.getByRole('link', { name: 'Forms' }).click();
+  await page.getByRole('link', { name: 'Practice Form' }).click();
+  await page.getByRole('textbox', { name: 'First Name' }).click();
+  await page.getByRole('textbox', { name: 'First Name' }).fill('pratiksha');
+  await page.getByRole('textbox', { name: 'Last Name' }).click();
+  await page.getByRole('textbox', { name: 'Last Name' }).fill('shinde');
+  await page.getByRole('textbox', { name: 'name@example.com' }).click();
+  await page.getByRole('textbox', { name: 'name@example.com' }).fill('pratu@gmail.com');
+  await page.getByRole('radio', { name: 'Female' }).check();
+  await page.getByRole('textbox', { name: 'Mobile Number' }).click();
+  await page.getByRole('textbox', { name: 'Mobile Number' }).fill('9576542899');
+  await page.locator('#dateOfBirthInput').click();
+  await page.getByRole('gridcell', { name: 'Choose Saturday, December 5th,' }).click();
+  await page.locator('#dateOfBirthInput').click();
+  await page.getByRole('combobox').nth(1).selectOption('2014');
+  await page.locator('#subjectsInput').click();
+  await page.locator('#subjectsInput').press('CapsLock');
+  await page.locator('#subjectsInput').fill('NA');
+  await page.locator('#subjectsInput').press('CapsLock');
+  await page.locator('div').filter({ hasText: /^Sports$/ }).click();
+  await page.getByRole('checkbox', { name: 'Reading' }).check();
+  await page.getByRole('checkbox', { name: 'Music' }).check();
+  await page.getByRole('checkbox', { name: 'Sports' }).check();
+  await page.getByRole('button', { name: 'Submit' }).click();
+  await page.getByRole('button', { name: 'Close' }).click();
+  await page.getByRole('button', { name: 'Close' }).click();
+});

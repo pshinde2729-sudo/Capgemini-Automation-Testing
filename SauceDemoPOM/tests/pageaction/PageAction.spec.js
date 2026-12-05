@@ -13,7 +13,9 @@ class PageAction extends PageObject{
   }
 
   async enterusername(pratiksha){
+    await this.username.screenshot({path :"C://Users//91950//Desktop//Capgemini Automation Testing//SauceDemoPOM//Screenshots/Login/usernamepre.png"})
     await this.username.fill(pratiksha)
+    await this.username.screenshot({path :"C://Users//91950//Desktop//Capgemini Automation Testing//SauceDemoPOM//Screenshots/Login/usernamepost.png"})
     await this.page.waitForTimeout(1000)
   }
    async enterpassword(abc){
